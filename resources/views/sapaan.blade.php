@@ -11,6 +11,8 @@
     <style>
         /* --- 1. SETUP DASAR & ANIMASI BACKGROUND --- */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        a { text-decoration: none !important; }
         
         body {
             background: linear-gradient(45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
@@ -126,21 +128,19 @@
         .btn-edit { background: #f39c12; }
         .btn-hapus { background: #e74c3c; }
 
-        /* --- 8. CUSTOM PAGINATION LARAVEL --- */
-        .pagination-wrapper { margin-top: 20px; text-align: center; }
-        .pagination-wrapper nav div:first-child { display: none; } 
-        
-        .pagination-wrapper nav div:last-child { 
-            display: flex; 
-            justify-content: center; 
-            gap: 5px;
-            flex-wrap: wrap;
+        .pagination {
+            display: flex;
+            justify-content: center;
+            list-style: none; /* Hilangkan titik bullet */
+            padding: 0;
+            gap: 5px; /* Jarak antar tombol */
+            margin-top: 20px;
         }
 
-        .pagination-wrapper a, .pagination-wrapper span {
-            display: inline-block;
+        .page-item .page-link {
+            display: block;
             padding: 8px 12px;
-            background: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.5); /* Efek kaca */
             border-radius: 8px;
             text-decoration: none;
             color: #333;
@@ -148,17 +148,33 @@
             font-weight: bold;
             transition: 0.3s;
             border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
 
-        .pagination-wrapper span[aria-current="page"] .relative {
+        /* Tombol Halaman Aktif (Hitam) */
+        .page-item.active .page-link {
             background: #333;
             color: white;
-            border-radius: 8px;
-            padding: 8px 12px;
+            border-color: #333;
         }
 
-        .pagination-wrapper a:hover { background: white; transform: scale(1.1); }
-        .pagination-wrapper svg { width: 15px; height: 15px; } 
+        /* Efek Hover */
+        .page-item .page-link:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        /* Sembunyikan tombol disabled (biar rapi) */
+        .page-item.disabled .page-link {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        
+        /* Hilangkan panah ikon bawaan svg yang kadang kegedean */
+        .page-link svg {
+            width: 15px; 
+            height: 15px;
+        } 
         
         /* --- 9. TOMBOL AUTH (LOGIN/LOGOUT) --- */
         .auth-container {
@@ -209,7 +225,7 @@
             
             <span class="user-greet">Halo, {{ Auth::user()->name }}! 👋</span>
             
-            <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+            <form action="{{ url('/logout') }}" method="POST" style="display:inline;">
                 @csrf
                 <button type="submit" class="btn-logout" title="Keluar">Logout 🚪</button>
             </form>
@@ -264,7 +280,7 @@
             }
         </script>
 
-        <form action="/sapa" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('sapa.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             
             <input type="text" name="nama_user" placeholder="Nama Kamu Siapa?" value="{{ old('nama_user') }}" autocomplete="off">

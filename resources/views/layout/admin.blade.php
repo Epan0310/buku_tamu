@@ -39,7 +39,7 @@
             <i class="bi bi-people me-2"></i> Kelola User
         </a>
 
-        <hr class="border-secondary mx-3"> <a href="{{ route('dashboard.profil') }}" class="{{ Request::is('dashboard/profil') ? 'active' : '' }}">
+        <a href="{{ route('dashboard.profil') }}" class="{{ Request::is('dashboard/profil') ? 'active' : '' }}">
             <i class="bi bi-gear-fill me-2"></i> Pengaturan Akun
         </a>
 
