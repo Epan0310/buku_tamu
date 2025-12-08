@@ -3,351 +3,319 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guestbook Estetik</title>
+    <title>Buku Tamu Digital - GuestPro</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <style>
-        /* --- 1. SETUP DASAR & ANIMASI BACKGROUND --- */
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
-
-        a { text-decoration: none !important; }
-        
+        /* --- SETUP PROFESSIONAL --- */
         body {
-            background: linear-gradient(45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            color: #333;
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9; /* Abu-abu muda clean */
+            color: #334155; /* Abu-abu tua (tidak hitam pekat biar nyaman di mata) */
+            padding-bottom: 50px;
         }
 
-        @keyframes gradientBG { 
-            0% { background-position: 0% 50%; } 
-            50% { background-position: 100% 50%; } 
-            100% { background-position: 0% 50%; } 
-        }
-
-        /* --- 2. GLASSMORPHISM CONTAINER (EFEK KACA) --- */
-        .glass-container {
-            background: rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-            width: 100%;
-            max-width: 600px;
-            padding: 30px;
-            position: relative;
-            z-index: 1;
-        }
-
-        h1, h2 { color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); margin-bottom: 20px; text-align: center; }
-
-        /* --- 3. INPUT FORM STYLING --- */
-        input[type="text"], textarea, input[type="file"] {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: none;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.6);
-            outline: none;
-            transition: 0.3s;
-        }
-
-        input:focus, textarea:focus {
-            background: rgba(255, 255, 255, 0.9);
-            transform: scale(1.02);
-            box-shadow: 0 0 10px rgba(255,255,255,0.5);
-        }
-
-        input[type="file"] { padding: 8px; font-size: 0.9em; }
-        label { color: #fff; font-size: 0.9em; margin-left: 5px; text-shadow: 0 1px 1px rgba(0,0,0,0.2); }
-
-        /* --- 4. TOMBOL --- */
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.3s;
-            text-decoration: none;
-            display: inline-block;
-        }
-        
-        .btn-primary { background: #333; color: white; width: 100%; margin-top: 10px; }
-        .btn-primary:hover { background: #000; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
-
-        /* --- 5. PESAN ERROR & VALIDASI --- */
-        .error-msg {
-            color: #ff4757; 
-            font-size: 0.85em;
-            margin-top: -8px;
-            margin-bottom: 10px;
-            display: block;
-            font-weight: bold;
-            padding-left: 5px;
-            text-shadow: 0 1px 1px rgba(255,255,255,0.8);
-        }
-
-        /* --- 6. LIST TAMU CARD --- */
-        .tamu-card {
-            background: rgba(255, 255, 255, 0.4);
-            margin-top: 15px;
-            padding: 15px;
-            border-radius: 15px;
-            border-left: 5px solid #fff;
-            position: relative;
-            transition: transform 0.2s;
-        }
-        .tamu-card:hover { transform: translateX(5px); }
-
-        .tamu-nama { font-weight: bold; color: #222; font-size: 1.1em; }
-        .tamu-ucapan { color: #444; margin: 5px 0; font-style: italic; }
-        .tamu-waktu { font-size: 0.7em; color: #666; display: flex; align-items: center; gap: 5px;}
-        
-        .tamu-foto {
-            width: 100%;
-            max-width: 200px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            display: block;
-        }
-
-        /* --- 7. TOMBOL AKSI (EDIT/HAPUS) --- */
-        .actions { float: right; margin-top: -5px; }
-        .action-btn { font-size: 0.8em; padding: 5px 10px; margin-left: 5px; color: #fff; }
-        .btn-edit { background: #f39c12; }
-        .btn-hapus { background: #e74c3c; }
-
-        .pagination {
-            display: flex;
-            justify-content: center;
-            list-style: none; /* Hilangkan titik bullet */
-            padding: 0;
-            gap: 5px; /* Jarak antar tombol */
-            margin-top: 20px;
-        }
-
-        .page-item .page-link {
-            display: block;
-            padding: 8px 12px;
-            background: rgba(255, 255, 255, 0.5); /* Efek kaca */
-            border-radius: 8px;
-            text-decoration: none;
-            color: #333;
-            font-size: 0.9em;
-            font-weight: bold;
-            transition: 0.3s;
-            border: 1px solid rgba(255,255,255,0.2);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        /* Tombol Halaman Aktif (Hitam) */
-        .page-item.active .page-link {
-            background: #333;
-            color: white;
-            border-color: #333;
-        }
-
-        /* Efek Hover */
-        .page-item .page-link:hover {
+        /* Navbar Sederhana */
+        .navbar-custom {
             background: white;
-            transform: scale(1.1);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            margin-bottom: 40px;
         }
-
-        /* Sembunyikan tombol disabled (biar rapi) */
-        .page-item.disabled .page-link {
-            opacity: 0.5;
-            pointer-events: none;
-        }
-        
-        /* Hilangkan panah ikon bawaan svg yang kadang kegedean */
-        .page-link svg {
-            width: 15px; 
-            height: 15px;
-        } 
-        
-        /* --- 9. TOMBOL AUTH (LOGIN/LOGOUT) --- */
-        .auth-container {
-            position: absolute; 
-            top: 20px; 
-            right: 20px;
-            z-index: 100;
+        .brand-logo {
+            font-weight: 700;
+            color: #0f172a;
+            text-decoration: none;
+            font-size: 1.2rem;
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        
-        .auth-link, .btn-logout {
-            text-decoration: none; 
-            color: white; 
-            background: rgba(0,0,0,0.3); 
-            padding: 8px 15px; 
-            border-radius: 20px; 
-            font-weight: bold;
-            backdrop-filter: blur(5px);
-            transition: 0.3s;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-            font-family: 'Poppins', sans-serif;
-        }
-        
-        .auth-link:hover, .btn-logout:hover { background: rgba(0,0,0,0.6); }
-        
-        .user-greet {
-            color: white; 
-            font-weight: 600; 
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
-            font-size: 0.9em;
+
+        /* Kartu Utama (Form) */
+        .main-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            margin-bottom: 40px;
         }
 
+        /* Input Styling */
+        .form-control-custom {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: all 0.3s;
+        }
+        .form-control-custom:focus {
+            background-color: white;
+            border-color: #2563eb; /* Royal Blue */
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            outline: none;
+        }
+
+        /* Tombol Utama */
+        .btn-primary-custom {
+            background-color: #2563eb;
+            color: white;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn-primary-custom:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* List Pesan (Timeline Style) */
+        .message-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+            position: relative;
+        }
+        .message-card:hover {
+            border-color: #bfdbfe;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .avatar-placeholder {
+            width: 45px; height: 45px;
+            background: #e0f2fe;
+            color: #0284c7;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Balasan Admin */
+        .admin-reply {
+            background-color: #f0f9ff; /* Biru sangat muda */
+            border-left: 4px solid #0ea5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        /* --- Pagination Rapi (Overwrite Bootstrap) --- */
+        .pagination { justify-content: center; margin-top: 30px; gap: 5px; }
+        .page-link {
+            border-radius: 8px !important;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            font-weight: 600;
+            padding: 8px 16px;
+        }
+        .page-item.active .page-link {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: white;
+        }
+        .page-link:hover { background-color: #f1f5f9; color: #2563eb; }
+
+        /* Actions Button (Edit/Hapus) */
+        .action-btn-group {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .btn-icon {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-radius: 6px;
+        }
+
+        /* Auth Button di Pojok */
+        .auth-corner {
+            font-size: 0.9rem;
+        }
+        .auth-corner a { text-decoration: none; color: #475569; font-weight: 600; }
+        .auth-corner a:hover { color: #2563eb; }
     </style>
 </head>
 <body>
 
-    <div class="auth-container">
-        @auth
-            @if(Auth::user()->role == 'admin')
-                <a href="{{ route('dashboard') }}" class="auth-link" style="background: #e67e22; margin-right: 5px;">
-                    Dashboard 📊
-                </a>
-            @endif
+    <nav class="navbar-custom">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="/" class="brand-logo">
+                <div style="width:32px; height:32px; background:#2563eb; border-radius:8px; display:flex; align-items:center; justify-content:center; color:white;">
+                    <i class="bi bi-journal-text small"></i>
+                </div>
+                GuestPro
+            </a>
             
-            <span class="user-greet">Halo, {{ Auth::user()->name }}! 👋</span>
-            
-            <form action="{{ url('/logout') }}" method="POST" style="display:inline;">
-                @csrf
-                <button type="submit" class="btn-logout" title="Keluar">Logout 🚪</button>
-            </form>
-        @endauth
-
-        @guest
-            <a href="{{ route('login') }}" class="auth-link">Login 🔒</a>
-        @endguest
-    </div>
-
-    <div class="glass-container">
-        <h1>✨ Buku Tamu ✨</h1>
-        
-        <script>
-            // Alert Sukses
-            @if(session('sukses'))
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Berhasil!',
-                    text: "{{ session('sukses') }}",
-                    showConfirmButton: false,
-                    timer: 2000
-                });
-            @endif
-
-            // Alert Error Global
-            @if(session('error'))
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Gagal!',
-                    text: "{{ session('error') }}",
-                    background: '#fff',
-                });
-            @endif
-
-            // Fungsi Pop-up Konfirmasi Hapus
-            function konfirmasiHapus(id) {
-                Swal.fire({
-                    title: 'Yakin mau hapus?',
-                    text: "Pesan ini bakal hilang selamanya lho!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Ya, Hapus!',
-                    cancelButtonText: 'Gak jadi'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        document.querySelector('.form-hapus-' + id).submit();
-                    }
-                })
-            }
-        </script>
-
-        <form action="{{ route('sapa.store') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-            
-            <input type="text" name="nama_user" placeholder="Nama Kamu Siapa?" value="{{ old('nama_user') }}" autocomplete="off">
-            @error('nama_user') <span class="error-msg">⚠️ {{ $message }}</span> @enderror
-
-            <textarea name="ucapan_user" placeholder="Tulis pesan rahasia..." rows="3">{{ old('ucapan_user') }}</textarea>
-            @error('ucapan_user') <span class="error-msg">⚠️ {{ $message }}</span> @enderror
-            
-            <div style="margin-top: 15px;">
-                <label>Upload Foto Selfie (Opsional):</label>
-                <input type="file" name="foto_user" accept="image/*">
-                @error('foto_user') <span class="error-msg">⚠️ {{ $message }}</span> @enderror
+            <div class="auth-corner">
+                @auth
+                    <span class="me-3 text-muted">Halo, <strong>{{ Auth::user()->name }}</strong></span>
+                    @if(Auth::user()->role == 'admin')
+                        <a href="{{ route('dashboard') }}" class="btn btn-sm btn-warning text-white me-2 fw-bold"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                    @endif
+                    
+                    <form action="{{ url('/logout') }}" method="POST" style="display:inline;">
+                        @csrf
+                        <button type="submit" class="btn btn-sm btn-outline-danger border-0">Logout <i class="bi bi-box-arrow-right"></i></button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}">Login Admin <i class="bi bi-arrow-right"></i></a>
+                @endauth
             </div>
+        </div>
+    </nav>
 
-            <button type="submit" class="btn btn-primary">Kirim Pesan 🚀</button>
-        </form>
+    <div class="container" style="max-width: 800px;">
 
-        <hr style="border: 0; border-top: 1px dashed rgba(255,255,255,0.5); margin: 30px 0;">
+        <div class="main-card">
+            <h3 class="fw-bold mb-1 text-dark">Buku Tamu Digital ✍️</h3>
+            <p class="text-muted mb-4">Silakan isi form di bawah untuk meninggalkan pesan.</p>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
-            <h2>Daftar Pesan</h2>
-            
-            <form action="/sapa" method="GET" style="display: flex; gap: 5px;">
-                <input type="text" name="cari" placeholder="Cari nama..." 
-                       value="{{ request('cari') }}" 
-                       style="width: 150px; padding: 8px; margin: 0; font-size: 0.9em;">
-                <button type="submit" class="btn" style="background: #333; color: white; padding: 8px 15px; border-radius: 10px; margin: 0;">🔍</button>
+            <form action="{{ route('sapa.store') }}" method="POST" enctype="multipart/form-data">
+                @csrf
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold small text-secondary">Nama Lengkap</label>
+                        <input type="text" name="nama_user" class="form-control form-control-custom" placeholder="Contoh: Budi Santoso" value="{{ old('nama_user') }}">
+                        @error('nama_user') <small class="text-danger fw-bold mt-1 d-block">{{ $message }}</small> @enderror
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold small text-secondary">Foto Selfie (Opsional)</label>
+                        <input type="file" name="foto_user" class="form-control form-control-custom" accept="image/*">
+                        @error('foto_user') <small class="text-danger fw-bold mt-1 d-block">{{ $message }}</small> @enderror
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold small text-secondary">Pesan / Ucapan</label>
+                    <textarea name="ucapan_user" rows="3" class="form-control form-control-custom" placeholder="Tulis ucapan selamat atau pesan kesan Anda di sini...">{{ old('ucapan_user') }}</textarea>
+                    @error('ucapan_user') <small class="text-danger fw-bold mt-1 d-block">{{ $message }}</small> @enderror
+                </div>
+
+                <button type="submit" class="btn-primary-custom">
+                    <i class="bi bi-send-fill me-2"></i> Kirim Pesan
+                </button>
             </form>
         </div>
 
-        @foreach($tamu as $item)
-            <div class="tamu-card">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="fw-bold mb-0">💬 Pesan Terbaru</h5>
+            <form action="/sapa" method="GET" class="d-flex gap-2">
+                <input type="text" name="cari" class="form-control form-control-sm px-3 border-0 shadow-sm" style="min-width: 200px;" placeholder="Cari nama tamu..." value="{{ request('cari') }}">
+                <button type="submit" class="btn btn-sm btn-white shadow-sm border"><i class="bi bi-search"></i></button>
+            </form>
+        </div>
+
+        @forelse($tamu as $item)
+            <div class="message-card">
                 
                 @auth
-                    <div class="actions">
-                        <a href="{{ route('pesan.edit', $item->id) }}" class="btn action-btn btn-edit">Edit</a>
+                    <div class="action-btn-group">
+                        <a href="{{ route('pesan.edit', $item->id) }}" class="btn btn-sm btn-light border text-primary btn-icon"><i class="bi bi-pencil-square"></i></a>
                         
                         <form action="{{ route('pesan.hapus', $item->id) }}" method="POST" style="display:inline;">
                             @csrf
                             @method('DELETE')
-                            <button type="button" class="btn action-btn btn-hapus" onclick="konfirmasiHapus('{{ $item->id }}')">X</button>
+                            <button type="button" class="btn btn-sm btn-light border text-danger btn-icon" onclick="konfirmasiHapus('{{ $item->id }}')"><i class="bi bi-trash"></i></button>
                         </form>
                     </div>
                 @endauth
 
-                @if($item->foto)
-                    <img src="{{ asset('storage/' . $item->foto) }}" alt="Foto Tamu" class="tamu-foto">
-                @endif
-
-                <div class="tamu-nama">{{ $item->nama }}</div>
-                <div class="tamu-ucapan">"{{ $item->ucapan }}"</div>
-
-                @if($item->balasan)
-                    <div style="margin-top: 10px; background: rgba(255,255,255,0.7); padding: 10px; border-radius: 8px; border-left: 4px solid #333; font-size: 0.9em; color: #333;">
-                        <strong>Admin Membalas:</strong><br>
-                        {{ $item->balasan }}
+                <div class="d-flex gap-3">
+                    <div class="flex-shrink-0">
+                        @if($item->foto)
+                            <img src="{{ asset('storage/' . $item->foto) }}" class="rounded-3 shadow-sm" style="width: 60px; height: 60px; object-fit: cover;">
+                        @else
+                            <div class="avatar-placeholder rounded-3" style="width: 60px; height: 60px;">
+                                {{ substr($item->nama, 0, 1) }}
+                            </div>
+                        @endif
                     </div>
-                @endif
-                <div class="tamu-waktu">🕒 {{ $item->created_at->diffForHumans() }}</div>
-                <div class="tamu-waktu">🕒 {{ $item->created_at->diffForHumans() }}</div>
-            </div>
-        @endforeach
 
-        <div class="pagination-wrapper">
+                    <div class="flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <h6 class="fw-bold mb-0 text-dark">{{ $item->nama }}</h6>
+                            <small class="text-muted" style="font-size: 0.75rem;">
+                                <i class="bi bi-clock me-1"></i> {{ $item->created_at->diffForHumans() }}
+                            </small>
+                        </div>
+                        
+                        <p class="text-secondary mb-0" style="line-height: 1.6;">"{{ $item->ucapan }}"</p>
+
+                        @if($item->balasan)
+                            <div class="admin-reply d-flex gap-3 align-items-start">
+                                <i class="bi bi-patch-check-fill text-info fs-5 mt-1"></i>
+                                <div>
+                                    <strong class="d-block text-dark small mb-1">Respon Admin</strong>
+                                    <span class="text-secondary">{{ $item->balasan }}</span>
+                                </div>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        @empty
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-chat-square-dots fs-1 mb-3 d-block opacity-25"></i>
+                <p>Belum ada pesan. Jadilah yang pertama mengirim!</p>
+            </div>
+        @endforelse
+
+        <div class="mt-4 mb-5">
             {{ $tamu->links() }}
         </div>
+
     </div>
+
+    <script>
+        // Alert Sukses
+        @if(session('sukses'))
+            Swal.fire({
+                icon: 'success', title: 'Berhasil!', text: "{{ session('sukses') }}",
+                showConfirmButton: false, timer: 2000,
+                confirmButtonColor: '#2563eb'
+            });
+        @endif
+
+        // Konfirmasi Hapus
+        function konfirmasiHapus(id) {
+            Swal.fire({
+                title: 'Hapus pesan?',
+                text: "Data tidak bisa dikembalikan!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: 'Ya, Hapus',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Cari form terdekat dari tombol yg diklik (trik manual submit)
+                    // Atau submit form spesifik
+                    // Disini kita submit form parent dari tombol yg diklik
+                    event.target.closest('form').submit();
+                }
+            })
+        }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
