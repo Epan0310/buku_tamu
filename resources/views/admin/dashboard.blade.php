@@ -39,10 +39,23 @@
                     <i class="bi bi-person-badge-fill"></i>
                 </div>
                 <div>
-                    <h6 class="text-muted mb-1 small text-uppercase fw-bold">Role Akun</h6>
+                    <h6 class="text-muted mb-1 small text-uppercase fw-bold">Status Kamu</h6>
                     <h2 class="mb-0 fw-bold text-dark text-capitalize">{{ Auth::user()->role }}</h2>
                 </div>
             </div>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4" style="border-radius: 12px;">
+    <div class="card-header bg-white py-3 border-bottom border-light">
+        <h6 class="mb-0 fw-bold text-dark">
+            <i class="bi bi-graph-up-arrow me-2 text-primary"></i> Statistik Kunjungan (7 Hari Terakhir)
+        </h6>
+    </div>
+    <div class="card-body">
+        <div style="height: 300px;">
+            <canvas id="tamuChart"></canvas>
         </div>
     </div>
 </div>
@@ -58,10 +71,9 @@
             <table class="table table-hover align-middle mb-0">
                 <thead class="bg-light">
                     <tr>
-                        <th class="ps-4 py-3 text-uppercase text-muted small fw-bold" style="font-size: 0.75rem;">Pengirim</th>
-                        <th class="py-3 text-uppercase text-muted small fw-bold" style="font-size: 0.75rem;">Isi Pesan</th>
-                        <th class="py-3 text-uppercase text-muted small fw-bold" style="font-size: 0.75rem;">Waktu</th>
-                        <th class="pe-4 py-3 text-end text-uppercase text-muted small fw-bold" style="font-size: 0.75rem;">Aksi</th>
+                        <th class="ps-4 py-3 text-uppercase text-muted small fw-bold">Nama</th>
+                        <th class="py-3 text-uppercase text-muted small fw-bold">Pesan</th>
+                        <th class="pe-4 py-3 text-end text-uppercase text-muted small fw-bold">Waktu</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -70,25 +82,20 @@
                         <td class="ps-4">
                             <div class="d-flex align-items-center">
                                 @if($p->foto)
-                                    <img src="{{ asset('storage/' . $p->foto) }}" class="rounded-circle me-2" width="35" height="35" style="object-fit: cover;">
+                                    <img src="{{ asset('storage/' . $p->foto) }}" class="rounded-circle me-2" width="30" height="30" style="object-fit: cover;">
                                 @else
-                                    <div class="rounded-circle bg-light text-secondary d-flex align-items-center justify-content-center me-2" style="width: 35px; height: 35px; font-weight: bold; font-size: 0.8rem;">
+                                    <div class="rounded-circle bg-light text-secondary d-flex align-items-center justify-content-center me-2" style="width: 30px; height: 30px; font-weight: bold; font-size: 0.8rem;">
                                         {{ substr($p->nama, 0, 1) }}
                                     </div>
                                 @endif
-                                <div>
-                                    <div class="fw-bold text-dark" style="font-size: 0.9rem;">{{ $p->nama }}</div>
-                                </div>
+                                <span class="fw-bold text-dark small">{{ $p->nama }}</span>
                             </div>
                         </td>
                         <td>
-                            <span class="text-secondary" style="font-size: 0.9rem;">{{ Str::limit($p->ucapan, 40) }}</span>
-                        </td>
-                        <td>
-                            <small class="text-muted">{{ $p->created_at->diffForHumans() }}</small>
+                            <span class="text-secondary small">{{ Str::limit($p->ucapan, 50) }}</span>
                         </td>
                         <td class="pe-4 text-end">
-                            <a href="{{ route('pesan.edit', $p->id) }}" class="btn btn-sm btn-light text-primary border-0"><i class="bi bi-pencil-square"></i></a>
+                            <small class="text-muted">{{ $p->created_at->diffForHumans() }}</small>
                         </td>
                     </tr>
                     @endforeach
@@ -97,5 +104,47 @@
         </div>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const ctx = document.getElementById('tamuChart');
+
+        // Cek jika variabel dari controller ada datanya
+        const labels = {!! json_encode($labels ?? []) !!};
+        const data = {!! json_encode($data_grafik ?? []) !!};
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Jumlah Tamu',
+                    data: data,
+                    borderWidth: 2,
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    pointBackgroundColor: '#ffffff',
+                    pointBorderColor: '#2563eb',
+                    pointRadius: 4,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { beginAtZero: true, ticks: { precision: 0 } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    });
+</script>
 
 @endsection

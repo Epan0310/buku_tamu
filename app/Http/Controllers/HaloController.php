@@ -180,26 +180,36 @@ class HaloController extends Controller
 
     public function dashboard()
     {
-        // 1. Cek: Cuma Admin yang boleh masuk sini
-        if (Auth::user()->role !== 'admin') {
-            return redirect('/sapa')->with('error', 'Kamu bukan admin, ngapain ke dashboard? 🤨');
+        // 1. Data Statistik Utama
+        $total_pesan = Pesan::count();
+        $pesan_hari_ini = Pesan::whereDate('created_at', date('Y-m-d'))->count();
+        
+        // 2. Data Pesan Terbaru (untuk tabel)
+        $pesan_terbaru = Pesan::latest()->take(5)->get();
+
+        // 3. DATA UNTUK GRAFIK (7 Hari Terakhir)
+        // Kita buat array kosong untuk label (tanggal) dan data (jumlah)
+        $labels = [];
+        $data_grafik = [];
+
+        for ($i = 6; $i >= 0; $i--) {
+            $tanggal = now()->subDays($i)->format('Y-m-d'); // Contoh: 2023-10-25
+            
+            // Hitung jumlah pesan pada tanggal tersebut
+            $jumlah = Pesan::whereDate('created_at', $tanggal)->count();
+            
+            // Masukkan ke array (Format label: "25 Oct")
+            $labels[] = now()->subDays($i)->format('d M'); 
+            $data_grafik[] = $jumlah;
         }
 
-        // 2. Siapkan Data Statistik
-        $total = Pesan::count();
-        
-        // Hitung pesan yang masuk hari ini (00:00 sampai sekarang)
-        $hari_ini = Pesan::whereDate('created_at', today())->count();
-
-        // Ambil 5 data terakhir buat tabel preview
-        $terbaru = Pesan::latest()->take(5)->get();
-
-        // 3. Tampilkan View Dashboard
-        return view('admin.dashboard', [
-            'total_pesan' => $total,
-            'pesan_hari_ini' => $hari_ini,
-            'pesan_terbaru' => $terbaru
-        ]);
+        return view('admin.dashboard', compact(
+            'total_pesan', 
+            'pesan_hari_ini', 
+            'pesan_terbaru',
+            'labels',       // Kirim label tanggal
+            'data_grafik'   // Kirim data jumlah
+        ));
     }
 
     public function kelola_pesan()

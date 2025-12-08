@@ -172,7 +172,7 @@
                         <button type="submit" class="btn btn-sm btn-outline-danger border-0">Logout <i class="bi bi-box-arrow-right"></i></button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}">Login Admin <i class="bi bi-arrow-right"></i></a>
+                    <a href="{{ route('login') }}">Login <i class="bi bi-arrow-right"></i></a>
                 @endauth
             </div>
         </div>

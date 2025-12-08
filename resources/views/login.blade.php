@@ -119,7 +119,7 @@
                     GuestPro
                 </a>
                 <h4 class="fw-bold text-dark">Selamat Datang</h4>
-                <p class="text-muted small">Masuk untuk mengakses Dashboard Admin.</p>
+                <p class="text-muted small">Masuk untuk mengakses Pesan.</p>
             </div>
 
             @if(session('error'))
@@ -154,7 +154,7 @@
             </form>
 
             <div class="auth-footer">
-                Belum punya akun? <a href="{{ route('daftar') }}">Daftar Admin Baru</a>
+                Belum punya akun? <a href="{{ route('daftar') }}">Daftar Disini</a>
             </div>
             
             <a href="/" class="back-link"><i class="bi bi-arrow-left"></i> Kembali ke Depan</a>

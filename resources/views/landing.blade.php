@@ -3,210 +3,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GuestPro - Modern Guestbook Solution</title>
+    <title>GuestPro - Solusi Buku Tamu Digital</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --primary-color: #2563eb; /* Royal Blue */
-            --secondary-color: #1e40af; /* Darker Blue */
-            --accent-color: #3b82f6;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
+            --primary: #2563eb;
+            --dark: #0f172a;
         }
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; color: var(--dark); overflow-x: hidden; }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            color: var(--text-dark);
-            background-color: #f8fafc; /* Abu-abu sangat muda, bukan putih polos */
-            overflow-x: hidden;
-        }
-
-        /* --- NAVBAR --- */
-        .navbar {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-        }
-        .nav-link { font-weight: 500; color: var(--text-dark) !important; }
-        .nav-link:hover { color: var(--primary-color) !important; }
-
-        /* --- HERO SECTION (Bagian Atas) --- */
-        .hero-section {
-            position: relative;
-            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); /* Biru gradasi statis elegan */
-            color: white;
-            padding: 120px 0 150px;
-            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%); /* Potongan miring di bawah */
-        }
+        /* NAVBAR */
+        .navbar { background: rgba(255,255,255,0.9); backdrop-filter: blur(10px); }
         
-        /* Elemen Hiasan Background */
-        .hero-pattern {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        /* HERO SECTION */
+        .hero {
+            padding: 100px 0 80px;
+            background: radial-gradient(circle at top right, #dbeafe 0%, transparent 40%),
+                        radial-gradient(circle at bottom left, #e0e7ff 0%, transparent 40%);
         }
-
-        .btn-primary-custom {
-            background-color: white;
-            color: var(--primary-color);
-            font-weight: 700;
-            padding: 12px 35px;
-            border-radius: 50px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            transition: all 0.3s;
-            border: none;
+        .hero h1 { font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+        
+        /* CARDS */
+        .use-case-card {
+            background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 30px;
+            transition: 0.3s; height: 100%;
         }
-        .btn-primary-custom:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-            background-color: #f1f5f9;
-            color: var(--secondary-color);
-        }
-
-        /* --- FEATURES (Fitur) --- */
-        .feature-card {
-            background: white;
-            border: none;
-            border-radius: 20px;
-            padding: 40px 30px;
-            transition: all 0.3s ease;
-            height: 100%;
-            border: 1px solid rgba(0,0,0,0.03);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-        }
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            border-color: var(--primary-color);
-        }
+        .use-case-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1); }
         .icon-box {
-            width: 60px; height: 60px;
-            background: #eff6ff;
-            color: var(--primary-color);
-            border-radius: 15px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.8rem;
-            margin-bottom: 20px;
+            width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; margin-bottom: 20px;
         }
 
-        /* --- STATS SECTION --- */
-        .stats-section {
-            background: white;
-            padding: 60px 0;
-            border-top: 1px solid #eee;
-            border-bottom: 1px solid #eee;
+        /* STEPS */
+        .step-number {
+            width: 40px; height: 40px; background: var(--primary); color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: bold; margin-bottom: 15px;
         }
-        .stat-item h3 { font-weight: 800; color: var(--text-dark); font-size: 2.5rem; }
 
-        /* --- FOOTER --- */
-        footer {
-            background: #0f172a; /* Slate 900 */
-            color: #94a3b8;
-            padding: 50px 0 20px;
-        }
+        /* FOOTER */
+        footer { background: var(--dark); color: #94a3b8; padding: 60px 0 30px; }
+        footer a { color: #cbd5e1; text-decoration: none; }
         footer a:hover { color: white; }
     </style>
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg fixed-top">
+    <nav class="navbar navbar-expand-lg fixed-top border-bottom">
         <div class="container">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-                <div style="width:35px; height:35px; background:var(--primary-color); border-radius:8px; display:flex; align-items:center; justify-content:center; color:white;">
-                    <i class="bi bi-journal-text"></i>
-                </div>
-                <span class="fw-bold" style="color: #0f172a; letter-spacing: -0.5px;">GuestPro</span>
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+                <div style="width:30px; height:30px; background:var(--primary); border-radius:6px; color:white; display:grid; place-items:center;"><i class="bi bi-journal-text small"></i></div>
+                GuestPro
             </a>
-            
             <div class="ms-auto">
-                <a href="{{ route('sapa.index') }}" class="btn btn-sm btn-outline-primary rounded-pill px-4 fw-bold">
-                    Demo App
-                </a>
+                <a href="{{ route('sapa.index') }}" class="btn btn-dark rounded-pill px-4 fw-bold small">Lihat Demo</a>
             </div>
         </div>
     </nav>
 
-    <header class="hero-section d-flex align-items-center">
-        <div class="hero-pattern"></div> <div class="container text-center position-relative" style="z-index: 2;">
-            <span class="badge bg-white bg-opacity-25 text-white border border-white border-opacity-50 px-3 py-2 rounded-pill mb-4 small">
-                🚀 Versi Terbaru v1.0 Sudah Rilis
+    <section class="hero text-center">
+        <div class="container">
+            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-3 py-2 rounded-pill mb-4 small fw-bold">
+                ✨ Cara Baru Mencatat Tamu
             </span>
-            <h1 class="display-3 fw-bold mb-4" style="letter-spacing: -1px; line-height: 1.2;">
-                Solusi Buku Tamu Digital <br> Untuk Acara Profesional
-            </h1>
-            <p class="lead mb-5 opacity-75 mx-auto" style="max-width: 700px;">
-                Tingkatkan pengalaman tamu Anda dengan sistem pencatatan digital. 
-                Lebih cepat, lebih rapi, dan data tersimpan aman di cloud.
+            <h1 class="display-4 mb-4">Tinggalkan Buku Tamu Kertas.<br>Beralih ke <span class="text-primary">Digital.</span></h1>
+            <p class="lead text-muted mx-auto mb-5" style="max-width: 600px;">
+                GuestPro membantu Anda mencatat kehadiran tamu secara modern, rapi, dan otomatis. 
+                Cocok untuk pernikahan, acara kantor, hingga seminar.
             </p>
-            
             <div class="d-flex justify-content-center gap-3">
-                <a href="{{ route('sapa.index') }}" class="btn btn-primary-custom">
-                    <i class="bi bi-play-fill me-2"></i> Coba Demo Sekarang
+                <a href="{{ route('sapa.index') }}" class="btn btn-primary btn-lg rounded-pill px-5 fw-bold shadow-sm">
+                    Coba Demo Gratis <i class="bi bi-arrow-right ms-2"></i>
                 </a>
-                <a href="#fitur" class="btn btn-outline-light rounded-pill px-4 py-3 fw-bold border-2">
-                    Pelajari Fitur
+                <a href="#kegunaan" class="btn btn-outline-secondary btn-lg rounded-pill px-4 fw-bold bg-white">
+                    Pelajari Dulu
                 </a>
             </div>
-
-            <div class="mt-5 mx-auto p-2 bg-white bg-opacity-10 rounded-4 shadow-lg" style="max-width: 900px; backdrop-filter: blur(5px);">
-                <img src="https://placehold.co/900x500/f1f5f9/1e293b?text=Dashboard+Preview+Image" class="img-fluid rounded-3" alt="App Preview">
+            
+            <div class="mt-5 mx-auto rounded-4 shadow-lg overflow-hidden border" style="max-width: 900px;">
+                <img src="https://placehold.co/900x450/f8fafc/cbd5e1?text=Preview+Dashboard+Aplikasi" class="img-fluid" alt="App Dashboard">
             </div>
         </div>
-    </header>
+    </section>
 
-    <section class="stats-section">
-        <div class="container">
-            <div class="row text-center">
-                <div class="col-md-4 mb-3 mb-md-0 stat-item">
-                    <h3>500+</h3>
-                    <p class="text-muted small text-uppercase fw-bold ls-1">Acara Terselenggara</p>
+    <section id="kegunaan" class="py-5 bg-white">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h6 class="text-primary fw-bold text-uppercase ls-1">Konteks Penggunaan</h6>
+                <h2 class="fw-bold">Satu Aplikasi, Banyak Fungsi</h2>
+                <p class="text-muted">Jangan bingung, aplikasi ini dirancang fleksibel untuk berbagai kebutuhan.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="use-case-card">
+                        <div class="icon-box bg-danger bg-opacity-10 text-danger"><i class="bi bi-heart-fill"></i></div>
+                        <h4>Wedding & Resepsi</h4>
+                        <p class="text-muted">Gantikan buku tamu konvensional. Tamu bisa kirim ucapan doa plus foto selfie mereka. Laporan tamu jadi kenang-kenangan digital yang manis.</p>
+                        <ul class="list-unstyled small text-secondary mt-3">
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-danger me-2"></i>Upload Foto Selfie</li>
+                            <li><i class="bi bi-check-circle-fill text-danger me-2"></i>Ucapan Doa & Pesan</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="col-md-4 mb-3 mb-md-0 stat-item">
-                    <h3>10k+</h3>
-                    <p class="text-muted small text-uppercase fw-bold ls-1">Tamu Terdaftar</p>
+
+                <div class="col-md-4">
+                    <div class="use-case-card">
+                        <div class="icon-box bg-primary bg-opacity-10 text-primary"><i class="bi bi-building-fill"></i></div>
+                        <h4>Kantor & Lobby</h4>
+                        <p class="text-muted">Sistem resepsionis modern. Catat siapa yang datang, menemui siapa, dan keperluannya apa. Data tersimpan aman di database, bukan di buku tulis.</p>
+                        <ul class="list-unstyled small text-secondary mt-3">
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-primary me-2"></i>Data Pengunjung Rapi</li>
+                            <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Export Laporan Bulanan</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="col-md-4 stat-item">
-                    <h3>99%</h3>
-                    <p class="text-muted small text-uppercase fw-bold ls-1">Klien Puas</p>
+
+                <div class="col-md-4">
+                    <div class="use-case-card">
+                        <div class="icon-box bg-success bg-opacity-10 text-success"><i class="bi bi-mic-fill"></i></div>
+                        <h4>Seminar & Workshop</h4>
+                        <p class="text-muted">Registrasi peserta anti-antri. Cukup scan QR Code, isi data diri, selesai. Panitia bisa memantau jumlah peserta yang hadir secara real-time.</p>
+                        <ul class="list-unstyled small text-secondary mt-3">
+                            <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Absensi Cepat (QR)</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Statistik Real-time</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="fitur" class="py-5" style="margin-top: 50px;">
+    <section class="py-5" style="background: #f8fafc;">
         <div class="container py-5">
-            <div class="text-center mb-5">
-                <h6 class="text-primary fw-bold text-uppercase">Fitur Unggulan</h6>
-                <h2 class="fw-bold mb-3">Semua yang Anda Butuhkan</h2>
-                <p class="text-muted mx-auto" style="max-width: 600px;">
-                    Kami merancang sistem ini untuk memudahkan panitia acara dan memberikan kesan modern kepada tamu undangan.
-                </p>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="icon-box"><i class="bi bi-camera"></i></div>
-                        <h4>Selfie Upload</h4>
-                        <p class="text-muted">Tamu dapat meninggalkan pesan disertai foto selfie momen bahagia mereka di acara Anda.</p>
+            <div class="row align-items-center">
+                <div class="col-md-5 mb-4 mb-md-0">
+                    <h2 class="fw-bold mb-4">Semudah Scan, Isi, & Selesai.</h2>
+                    <p class="text-muted mb-4">Tidak perlu download aplikasi. Tamu Anda hanya butuh kamera HP dan browser.</p>
+                    
+                    <div class="d-flex mb-4">
+                        <div class="me-3"><div class="step-number">1</div></div>
+                        <div>
+                            <h5 class="fw-bold">Scan QR Code</h5>
+                            <p class="text-muted small">Panitia mencetak QR Code dari dashboard dan menaruhnya di meja depan.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <div class="me-3"><div class="step-number">2</div></div>
+                        <div>
+                            <h5 class="fw-bold">Isi Data & Selfie</h5>
+                            <p class="text-muted small">Tamu mengisi nama, pesan, dan mengambil foto selfie sebagai bukti kehadiran.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <div class="me-3"><div class="step-number">3</div></div>
+                        <div>
+                            <h5 class="fw-bold">Data Masuk Otomatis</h5>
+                            <p class="text-muted small">Nama tamu langsung muncul di layar Admin dan tersimpan di database.</p>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="icon-box"><i class="bi bi-bar-chart-line"></i></div>
-                        <h4>Real-time Dashboard</h4>
-                        <p class="text-muted">Pantau jumlah tamu yang hadir secara langsung melalui dashboard admin yang interaktif.</p>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="feature-card">
-                        <div class="icon-box"><i class="bi bi-file-earmark-pdf"></i></div>
-                        <h4>Export Laporan PDF</h4>
-                        <p class="text-muted">Tarik data tamu menjadi laporan PDF rapi siap cetak untuk dokumentasi acara.</p>
+                <div class="col-md-6 offset-md-1">
+                    <div class="bg-white p-4 rounded-4 shadow border d-flex flex-column align-items-center justify-content-center" style="min-height: 300px;">
+                        
+                        <div class="p-2 border rounded-3 bg-white">
+                            {{--
+                                Penjelasan Kode QR:
+                                - size(200): Ukuran QR Code 200px
+                                - color(37, 99, 235): Warnanya BIRU (sesuai tema kita)
+                                - generate(url('/')): Isinya adalah link halaman depan website ini
+                            --}}
+                            {!! QrCode::size(200)->color(37, 99, 235)->generate(url('/')) !!}
+                        </div>
+                        <p class="mt-4 text-primary fw-bold mb-0">Scan untuk Coba di HP!</p>
+                        <small class="text-muted">Arahkan kamera Anda ke kode di atas.</small>
                     </div>
                 </div>
             </div>
@@ -216,25 +190,37 @@
     <footer>
         <div class="container">
             <div class="row gy-4">
-                <div class="col-md-5">
-                    <h5 class="text-white fw-bold mb-3">GuestPro</h5>
-                    <p class="small">Solusi teknologi untuk manajemen acara yang lebih baik. Dibuat dengan cinta dan kode yang rapi.</p>
+                <div class="col-md-4">
+                    <h5 class="text-white fw-bold mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-journal-text"></i> GuestPro
+                    </h5>
+                    <p class="small opacity-75">
+                        Platform manajemen buku tamu digital #1 untuk mendigitalkan acara Anda. 
+                        Simpel, Elegan, dan Efisien.
+                    </p>
                 </div>
-                <div class="col-md-2 offset-md-5">
-                    <h6 class="text-white fw-bold mb-3">Akses</h6>
-                    <ul class="list-unstyled">
-                        <li><a href="{{ route('sapa.index') }}" class="text-decoration-none text-muted small">Demo Aplikasi</a></li>
-                        
+                <div class="col-md-2 offset-md-3">
+                    <h6 class="text-white fw-bold mb-3">Produk</h6>
+                    <ul class="list-unstyled small opacity-75 d-grid gap-2">
+                        <li><a href="#">Fitur</a></li>
+                        <li><a href="#">Harga</a></li>
+                        <li><a href="#">Demo</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6 class="text-white fw-bold mb-3">Admin Area</h6>
+                    <ul class="list-unstyled small opacity-75 d-grid gap-2">
                         @auth
-                            <li><a href="{{ route('dashboard') }}" class="text-decoration-none text-muted small">Dashboard Admin</a></li>
+                            <li><a href="{{ route('dashboard') }}">Dashboard Saya</a></li>
                         @else
-                            <li><a href="{{ route('login') }}" class="text-decoration-none text-muted small">Login Admin</a></li>
+                            <li><a href="{{ route('login') }}">Login Admin</a></li>
+                            <li><a href="{{ route('daftar') }}">Daftar Baru</a></li>
                         @endauth
                     </ul>
                 </div>
             </div>
-            <div class="border-top border-secondary border-opacity-25 mt-4 pt-4 text-center">
-                <small>&copy; {{ date('Y') }} GuestPro. Developed by Evan Faadillah.</small>
+            <div class="border-top border-secondary border-opacity-25 mt-5 pt-4 text-center small opacity-50">
+                &copy; {{ date('Y') }} GuestPro Digital. All Rights Reserved.
             </div>
         </div>
     </footer>
