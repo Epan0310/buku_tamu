@@ -57,4 +57,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/sapa/edit/{id}', [HaloController::class, 'edit_pesan'])->name('pesan.edit');
     Route::put('/sapa/update/{id}', [HaloController::class, 'update_pesan'])->name('pesan.update');
     Route::delete('/sapa/hapus/{id}', [HaloController::class, 'hapus_pesan'])->name('pesan.hapus');
+
+
+    Route::get('/dashboard/qrcode', [HaloController::class, 'lihat_qrcode'])->name('dashboard.qrcode');
 });

@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\Mail;
+use App\Mail\NotifTamuBaru;
 use Illuminate\Http\Request;
 use App\Models\Pesan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage; // Wajib ada buat hapus file foto
 use Illuminate\Support\Carbon;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class HaloController extends Controller
 {
@@ -56,7 +59,15 @@ class HaloController extends Controller
             $data_baru->foto = $path;
         }
 
-        $data_baru->save();
+        $data_baru->save(); // <--- Data tersimpan di database
+
+        // --- DEBUGGING EMAIL (TANPA TRY-CATCH) ---
+        // Kalau settingan .env salah, aplikasi bakal ERROR MERAH di sini.
+        // Baca pesan errornya baik-baik.
+        
+        \Illuminate\Support\Facades\Mail::to('admin@guestpro.com')->send(new \App\Mail\NotifTamuBaru($data_baru));
+
+        // -----------------------------------------
 
         return redirect('/sapa')->with('sukses', 'Pesan berhasil dikirim!');
     }
@@ -300,5 +311,16 @@ class HaloController extends Controller
 
         // 3. Tampilkan view khusus cetak
         return view('admin.cetak', ['pesan' => $semua_pesan]);
+    }
+
+    public function lihat_qrcode()
+    {
+        if (Auth::user()->role !== 'admin') { abort(403); }
+
+        // Kita arahkan QR ke halaman Buku Tamu
+        // Kalau masih di laptop, isinya localhost. Kalau sudah hosting, otomatis jadi domain kamu.
+        $url_tamu = url('/'); 
+
+        return view('admin.qrcode', ['url' => $url_tamu]);
     }
 }

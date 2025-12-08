@@ -251,7 +251,7 @@
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
                                     
-                                    <form action="{{ route('pesan.hapus', $item->id) }}" method="POST" style="display:inline;">
+                                    <form id="form-hapus-{{ $item->id }}" action="{{ route('pesan.hapus', $item->id) }}" method="POST" style="display:inline;">
                                         @csrf
                                         @method('DELETE')
                                         <button type="button" class="btn btn-sm btn-light border text-danger btn-icon" onclick="konfirmasiHapus('{{ $item->id }}')" title="Hapus">
@@ -304,17 +304,18 @@
         // Konfirmasi Hapus
         function konfirmasiHapus(id) {
             Swal.fire({
-                title: 'Hapus pesan?',
-                text: "Data tidak bisa dikembalikan!",
+                title: 'Yakin mau hapus?',
+                text: "Pesan ini bakal hilang selamanya lho!",
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#ef4444',
-                cancelButtonColor: '#64748b',
-                confirmButtonText: 'Ya, Hapus',
-                cancelButtonText: 'Batal'
+                confirmButtonColor: '#ef4444', // Merah
+                cancelButtonColor: '#64748b', // Abu-abu
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Gak jadi'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    event.target.closest('form').submit();
+                    // CARA BARU: Panggil form berdasarkan ID-nya langsung
+                    document.getElementById('form-hapus-' + id).submit();
                 }
             })
         }

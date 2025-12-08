@@ -43,6 +43,10 @@
             <i class="bi bi-gear-fill me-2"></i> Pengaturan Akun
         </a>
 
+        <a href="{{ route('dashboard.qrcode') }}" class="{{ Request::is('dashboard/qrcode') ? 'active' : '' }}">
+            <i class="bi bi-qr-code-scan me-2"></i> QR Code Tamu
+        </a>
+
         <form action="{{ route('logout') }}" method="POST" class="d-block">
             @csrf
             <button type="submit" class="text-start w-100 bg-transparent border-0 text-white p-3" style="border-bottom: 1px solid #4b545c;">
