@@ -7,17 +7,15 @@
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
-    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <style>
         /* --- SETUP PROFESSIONAL --- */
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9; /* Abu-abu muda clean */
-            color: #334155; /* Abu-abu tua (tidak hitam pekat biar nyaman di mata) */
+            background-color: #f1f5f9;
+            color: #334155;
             padding-bottom: 50px;
         }
 
@@ -58,7 +56,7 @@
         }
         .form-control-custom:focus {
             background-color: white;
-            border-color: #2563eb; /* Royal Blue */
+            border-color: #2563eb;
             box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
             outline: none;
         }
@@ -87,7 +85,6 @@
             padding: 20px;
             margin-bottom: 20px;
             transition: 0.3s;
-            position: relative;
         }
         .message-card:hover {
             border-color: #bfdbfe;
@@ -95,26 +92,26 @@
         }
 
         .avatar-placeholder {
-            width: 45px; height: 45px;
+            width: 50px; height: 50px;
             background: #e0f2fe;
             color: #0284c7;
             border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             font-weight: bold;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
         }
 
         /* Balasan Admin */
         .admin-reply {
-            background-color: #f0f9ff; /* Biru sangat muda */
+            background-color: #f0f9ff;
             border-left: 4px solid #0ea5e9;
             padding: 15px;
             border-radius: 8px;
             margin-top: 15px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
 
-        /* --- Pagination Rapi (Overwrite Bootstrap) --- */
+        /* --- Pagination Rapi --- */
         .pagination { justify-content: center; margin-top: 30px; gap: 5px; }
         .page-link {
             border-radius: 8px !important;
@@ -130,22 +127,24 @@
         }
         .page-link:hover { background-color: #f1f5f9; color: #2563eb; }
 
-        /* Actions Button (Edit/Hapus) */
+        /* Actions Button (PERBAIKAN: Tidak lagi absolute) */
         .action-btn-group {
-            position: absolute;
-            top: 20px;
-            right: 20px;
+            display: flex;
+            gap: 5px;
         }
         .btn-icon {
-            padding: 5px 10px;
+            padding: 4px 8px;
             font-size: 0.8rem;
             border-radius: 6px;
+            transition: 0.2s;
+        }
+        .btn-icon:hover {
+            background-color: #f1f5f9;
+            transform: scale(1.05);
         }
 
         /* Auth Button di Pojok */
-        .auth-corner {
-            font-size: 0.9rem;
-        }
+        .auth-corner { font-size: 0.9rem; }
         .auth-corner a { text-decoration: none; color: #475569; font-weight: 600; }
         .auth-corner a:hover { color: #2563eb; }
     </style>
@@ -224,43 +223,52 @@
 
         @forelse($tamu as $item)
             <div class="message-card">
-                
-                @auth
-                    <div class="action-btn-group">
-                        <a href="{{ route('pesan.edit', $item->id) }}" class="btn btn-sm btn-light border text-primary btn-icon"><i class="bi bi-pencil-square"></i></a>
-                        
-                        <form action="{{ route('pesan.hapus', $item->id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="button" class="btn btn-sm btn-light border text-danger btn-icon" onclick="konfirmasiHapus('{{ $item->id }}')"><i class="bi bi-trash"></i></button>
-                        </form>
-                    </div>
-                @endauth
-
-                <div class="d-flex gap-3">
+                <div class="d-flex gap-3 align-items-start">
+                    
                     <div class="flex-shrink-0">
                         @if($item->foto)
-                            <img src="{{ asset('storage/' . $item->foto) }}" class="rounded-3 shadow-sm" style="width: 60px; height: 60px; object-fit: cover;">
+                            <img src="{{ asset('storage/' . $item->foto) }}" class="rounded-3 shadow-sm" style="width: 50px; height: 50px; object-fit: cover;">
                         @else
-                            <div class="avatar-placeholder rounded-3" style="width: 60px; height: 60px;">
+                            <div class="avatar-placeholder rounded-3">
                                 {{ substr($item->nama, 0, 1) }}
                             </div>
                         @endif
                     </div>
 
                     <div class="flex-grow-1">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
-                            <h6 class="fw-bold mb-0 text-dark">{{ $item->nama }}</h6>
-                            <small class="text-muted" style="font-size: 0.75rem;">
-                                <i class="bi bi-clock me-1"></i> {{ $item->created_at->diffForHumans() }}
-                            </small>
+                        
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h6 class="fw-bold mb-0 text-dark">{{ $item->nama }}</h6>
+                                <small class="text-muted" style="font-size: 0.75rem;">
+                                    <i class="bi bi-clock me-1"></i> {{ $item->created_at->diffForHumans() }}
+                                </small>
+                            </div>
+
+                            @auth
+                                <div class="action-btn-group">
+                                    <a href="{{ route('pesan.edit', $item->id) }}" class="btn btn-sm btn-light border text-primary btn-icon" title="Edit">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    
+                                    <form action="{{ route('pesan.hapus', $item->id) }}" method="POST" style="display:inline;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="button" class="btn btn-sm btn-light border text-danger btn-icon" onclick="konfirmasiHapus('{{ $item->id }}')" title="Hapus">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            @endauth
                         </div>
                         
-                        <p class="text-secondary mb-0" style="line-height: 1.6;">"{{ $item->ucapan }}"</p>
+                        <p class="text-secondary mb-0" style="line-height: 1.6; font-size: 0.95rem;">
+                            "{{ $item->ucapan }}"
+                        </p>
 
                         @if($item->balasan)
-                            <div class="admin-reply d-flex gap-3 align-items-start">
-                                <i class="bi bi-patch-check-fill text-info fs-5 mt-1"></i>
+                            <div class="admin-reply d-flex gap-2 align-items-start">
+                                <i class="bi bi-patch-check-fill text-primary mt-1 fs-6"></i>
                                 <div>
                                     <strong class="d-block text-dark small mb-1">Respon Admin</strong>
                                     <span class="text-secondary">{{ $item->balasan }}</span>
@@ -306,9 +314,6 @@
                 cancelButtonText: 'Batal'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    // Cari form terdekat dari tombol yg diklik (trik manual submit)
-                    // Atau submit form spesifik
-                    // Disini kita submit form parent dari tombol yg diklik
                     event.target.closest('form').submit();
                 }
             })
